@@ -6,11 +6,11 @@ InvoiceIQ turns invoice documents into structured financial data and routes them
 
 ## 🚀 Live Demo
 
-**Frontend:** https://frontend-production-044d3.up.railway.app
+**Frontend:** https://invoiceiq-ebon.vercel.app
 
 **Backend API:** https://backend-production-3d1d.up.railway.app
 
-> The live application is deployed on Railway. The frontend proxies `/api/*` requests to the production Spring Boot backend. OCR runs as a private Railway service and documents are stored in a private AWS S3 bucket.
+> The live frontend is deployed on Vercel and proxies `/api/*` requests to the production Spring Boot backend on Railway. OCR runs as a private Railway service and documents are stored in a private AWS S3 bucket.
 
 ## ✨ What It Does
 
@@ -25,7 +25,7 @@ InvoiceIQ turns invoice documents into structured financial data and routes them
 - Optimistic locking and idempotency for concurrency-safe operations
 - Audit trail for invoice/workflow state transitions
 - Durable private document storage with AWS S3
-- Production frontend deployed with Next.js standalone Docker runtime
+- Production frontend deployed on Vercel (with Next.js standalone Docker support)
 
 ## 🏗️ Architecture
 
@@ -37,7 +37,7 @@ InvoiceIQ turns invoice documents into structured financial data and routes them
                                  │ HTTPS
                                  ▼
                     ┌─────────────────────────┐
-                    │ Railway Frontend        │
+                    │     Vercel Frontend     │
                     │ Next.js + API Rewrite   │
                     └────────────┬────────────┘
                                  │ /api/*
@@ -173,7 +173,7 @@ The extracted values were written back to the production invoice successfully.
 | OCR Service | Python 3.11, FastAPI, Tesseract, PyMuPDF |
 | Storage | AWS S3 |
 | Containers | Docker, Docker Compose |
-| Deployment | Railway + AWS |
+| Deployment | Vercel + Railway + AWS |
 | Testing | JUnit 5, MockMvc, Testcontainers, pytest, Vitest |
 
 ## 📁 Project Structure
